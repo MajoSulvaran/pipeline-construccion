@@ -3085,6 +3085,23 @@ tr.row-highlighted {
 .chips-fila .chip-toggle { font-size: 11.5px !important; }
 .embebido .tab { padding: 5px 10px 4px !important; font-size: 12px !important; }
 .embebido .app-header .header-actions .btn { padding: 3px 7px !important; }
+
+/* ===== Limpieza (nov-2026, JM): menos filtros y botones; la navegación secundaria es discreta ===== */
+[data-filtro="subseg"], [data-filtro="licitacion"], [data-filtro="resp"] { display: none !important; }
+#chip-highlight { display: none !important; }
+.mas-wrap { position: relative; }
+.mas-menu { display: none; position: absolute; right: 0; top: calc(100% + 6px); background: #fff; border: 1px solid #e2e4f2; border-radius: 10px; box-shadow: 0 10px 30px rgba(20,23,61,.15); padding: 6px; z-index: 80; min-width: 210px; }
+.mas-menu.on { display: block; }
+.mas-menu > * { display: flex !important; width: 100%; align-items: center; gap: 8px; justify-content: flex-start; border: 0 !important; background: none !important; padding: 7px 10px !important; border-radius: 7px; font-size: 12.5px !important; color: #14173d !important; cursor: pointer; }
+.mas-menu > *:hover { background: #f3f4fb !important; }
+.mas-menu .lbl { display: inline !important; }
+.mas-menu svg { width: 15px; height: 15px; flex: none; }
+.embebido .tabs { gap: 2px !important; }
+.embebido .tab { border-bottom: 0 !important; border-radius: 7px !important; padding: 4px 10px !important; margin: 5px 0 !important; color: #565b85 !important; font-size: 12px !important; }
+.embebido .tab.active { background: #eef0ff !important; color: #1414B8 !important; }
+.embebido .tab.active::after { display: none !important; }
+.embebido .sync-text { display: none !important; }
+.embebido .sync-indicator { padding: 4px 6px !important; }
 </style>
 <script>if (/[?&]embebido=1/.test(location.search)) document.documentElement.classList.add('embebido');</script>
 <style>
@@ -16556,6 +16573,26 @@ async function initApp() {
 }
 
 initApp();
+</script>
+
+<script>
+// Botones de uso ocasional en un solo menú "⋯" (Columnas, Consolidar, Copia, Exportar, Limpiar filtros, Presupuesto 27)
+// Dentro de NUBE la pestaña principal ya se llama Pipeline: la vista de tabla se llama Lista
+(function () { if (!document.body.classList.contains('embebido') && !/embebido=1/.test(location.search)) return;
+  const b = document.querySelector('.tab[data-view="pipeline"]'); if (!b) return; const tx = [...b.childNodes].reverse().find(n => n.nodeType === 3 && n.textContent.trim()); if (tx) tx.textContent = ' Lista '; })();
+(function menuMas() {
+  const cont = document.querySelector('.header-botones'), nuevo = document.getElementById('btn-new');
+  if (!cont || !nuevo || document.getElementById('btn-mas')) return;
+  const wrap = document.createElement('div'); wrap.className = 'mas-wrap';
+  wrap.innerHTML = '<button class="btn btn-ghost" id="btn-mas" title="Más opciones" style="font-size:18px;line-height:1;padding:3px 10px">⋯</button><div class="mas-menu" id="mas-menu"></div>';
+  cont.insertBefore(wrap, nuevo);
+  const menu = wrap.querySelector('#mas-menu');
+  ['btn-cols', 'btn-export', 'btn-save-file', 'btn-merge', 'btn-ppto27', 'btn-clear'].forEach(id => { const b = document.getElementById(id); if (b) menu.appendChild(b); });
+  const cl = document.querySelector('#btn-clear .lbl'); if (cl) cl.textContent = 'Limpiar filtros';
+  wrap.querySelector('#btn-mas').addEventListener('click', e => { e.stopPropagation(); menu.classList.toggle('on'); });
+  document.addEventListener('click', e => { if (!wrap.contains(e.target)) menu.classList.remove('on'); });
+  menu.addEventListener('click', () => setTimeout(() => menu.classList.remove('on'), 0));
+})();
 </script>
 </body>
 </html>
