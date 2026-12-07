@@ -3103,6 +3103,137 @@ tr.row-highlighted {
 .embebido .tab.active::after { display: none !important; }
 .embebido .sync-text { display: none !important; }
 .embebido .sync-indicator { padding: 4px 6px !important; }
+
+/* ===== Mensualizado · Cuentas Nacionales (dic-2026) ===== */
+.cn { display: flex; flex-direction: column; gap: 10px; }
+.cn-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cn-tabs { display: inline-flex; background: #eef0f8; border-radius: 10px; padding: 3px; gap: 2px; }
+.cn-tabs button { border: 0; background: none; padding: 6px 14px; border-radius: 8px; font: 600 13px Outfit, sans-serif; color: #565b85; cursor: pointer; }
+.cn-tabs button.on { background: #fff; color: #0003aa; box-shadow: 0 1px 3px rgba(20,23,61,.12); }
+.cn-tabs button:hover:not(.on) { color: #14173d; }
+.cn-esp { flex: 1; }
+.cn-mas { position: relative; }
+.cn-mas > button { font-size: 18px; line-height: 1; padding: 3px 10px !important; }
+.cn-pop { position: absolute; right: 0; top: calc(100% + 6px); background: #fff; border: 1px solid #e2e4f2; border-radius: 12px; box-shadow: 0 14px 34px rgba(20,23,61,.16); padding: 6px; z-index: 60; width: 300px; }
+.cn-pop button, .cn-pop label { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 8px; cursor: pointer; font-family: Outfit, sans-serif; }
+.cn-pop button:hover, .cn-pop label:hover { background: #f3f4fb; }
+.cn-pop b { display: block; font-size: 13px; color: #14173d; } .cn-pop span { font-size: 11.5px; color: #8a8fb0; } .cn-pop hr { border: 0; border-top: 1px solid #eef0f8; margin: 4px 0; }
+.cn-aviso { background: #fff8e6; border: 1px solid #f5d48a; color: #7a4b00; border-radius: 10px; padding: 7px 12px; font-size: 12.5px; display: flex; gap: 8px; align-items: center; }
+.cn-aviso button { margin-left: auto; border: 1px solid #f5d48a; background: #fff; border-radius: 8px; padding: 3px 10px; cursor: pointer; font-weight: 600; color: #7a4b00; }
+.cn-kpis { display: grid; grid-template-columns: 1.2fr repeat(5, 1fr); gap: 10px; }
+.cn-kpi { background: #fff; border: 1px solid var(--border, #e2e4f2); border-radius: 12px; padding: 9px 13px; position: relative; overflow: hidden; min-width: 0; }
+.cn-kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+.cn-kpi[data-cn-kpi] { cursor: pointer; } .cn-kpi[data-cn-kpi]:hover { box-shadow: 0 4px 14px rgba(20,23,61,.08); }
+.cn-kpi span { display: block; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: #8a8fb0; font-weight: 700; }
+.cn-kpi b { display: block; font-size: clamp(19px, 1.8vw, 27px); color: var(--c); font-variant-numeric: tabular-nums; line-height: 1.15; margin: 2px 0; }
+.cn-kpi:first-child b { color: #0003aa; }
+.cn-kpi p { margin: 0; font-size: 11.5px; color: #565b85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cn .sube { color: #15803d; } .cn .baja { color: #c0121d; }
+.cn-main { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(250px, 1fr); gap: 10px; min-height: 0; }
+.cn-card { background: #fff; border: 1px solid var(--border, #e2e4f2); border-radius: 12px; padding: 10px 14px; min-width: 0; }
+.cn-card h3 { margin: 0 0 8px; font-size: 13.5px; font-weight: 700; color: #14173d; display: flex; align-items: baseline; gap: 8px; }
+.cn-card h3 small { font-weight: 400; color: #8a8fb0; font-size: 11px; }
+.cn-leyenda { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin-bottom: 4px; }
+.cn-ley { border: 1px solid transparent; background: none; font: 500 11.5px Outfit, sans-serif; color: #565b85; display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px; border-radius: 12px; }
+button.cn-ley { cursor: pointer; border-color: #e2e4f2; } button.cn-ley:hover { background: #f3f4fb; }
+.cn-ley i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; } .cn-ley i.lin { width: 16px; height: 0; border-top: 2px dashed; border-radius: 0; }
+.cn-ley em { font-style: normal; color: #8a8fb0; font-size: 10.5px; }
+.cn-ley.off { opacity: .5; } .cn-ley.off i { background: #fff !important; border: 1.5px dashed #9aa0c4; }
+.cn-u { margin-left: auto; font-size: 11px; color: #8a8fb0; }
+.cn-charts { display: grid; grid-template-columns: 1fr 110px; gap: 8px; height: clamp(220px, 33vh, 380px); }
+.cn-charts > div { position: relative; min-width: 0; } .cn-charts canvas { cursor: pointer; }
+.cn-gers { display: flex; flex-direction: column; overflow: auto; }
+.cn-g { padding: 6px 6px 7px; border-radius: 9px; cursor: pointer; }
+.cn-g:hover { background: #f6f7fc; } .cn-g.on { background: #eef0ff; box-shadow: inset 3px 0 0 #0003aa; }
+.cn-g-n { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; } .cn-g-n b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cn-g-n span { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; } .cn-g-n em { font-style: normal; font-size: 11px; font-weight: 600; margin-left: 4px; }
+.cn-g-b { position: relative; display: flex; height: 9px; border-radius: 5px; background: #f1f2f8; margin-top: 4px; overflow: visible; }
+.cn-g-b i { display: block; height: 100%; } .cn-g-b i:first-child { border-radius: 5px 0 0 5px; }
+.cn-g-b s { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #14173d; }
+.cn-nota { margin: auto 0 0; padding-top: 6px; font-size: 10.5px; color: #8a8fb0; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.cn-nota i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-left: 4px; } .cn-nota s { width: 2px; height: 10px; background: #14173d; display: inline-block; margin-left: 6px; }
+.cn-tops-bar { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: #14173d; }
+.cn-tops-bar > span { font-weight: 400; font-size: 11px; color: #8a8fb0; } .cn-est { margin-left: auto; background: #fff8e6; color: #7a4b00 !important; border-radius: 8px; padding: 2px 8px; }
+.cn-tops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.cn-top { background: #fff; border: 1px solid var(--border, #e2e4f2); border-radius: 12px; padding: 8px 10px; min-width: 0; }
+.cn-top-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.cn-top-h span { font-weight: 700; font-size: 12px; border-radius: 7px; padding: 2px 10px; } .cn-top-h em { font-style: normal; font-size: 11px; color: #8a8fb0; }
+.cn-top table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+.cn-top td { padding: 3px 2px; border-bottom: 1px solid #f1f2f8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.cn-top td small { display: block; font-size: 10px; color: #8a8fb0; overflow: hidden; text-overflow: ellipsis; }
+.cn-top td:last-child { text-align: right; width: 64px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.cn-top tr.otros td { color: #8a8fb0; } .cn-top tr.tot td { font-weight: 700; color: #0003aa; border-bottom: 0; }
+.cn-top tr:hover td { background: #f6f7fc; }
+.cn-nada { color: #8a8fb0; font-size: 12px; padding: 6px 0; }
+/* Pronóstico */
+.cn-pron-top { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(220px, 1fr); gap: 10px; }
+.cn-mesnav { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.cn-mesnav b { font-size: 15px; min-width: 130px; text-align: center; } .cn-mesnav span { margin-left: auto; font-size: 11px; color: #8a8fb0; }
+.cn-mesnav button { border: 1px solid #e2e4f2; background: #fff; border-radius: 7px; padding: 1px 9px; cursor: pointer; font-size: 14px; } .cn-mesnav .cn-hoy { font-size: 11.5px; font-weight: 600; }
+.cn-caja table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.cn-caja th { font-size: 10.5px; color: #8a8fb0; text-transform: uppercase; text-align: right; padding: 3px 6px; font-weight: 700; }
+.cn-caja td { text-align: right; padding: 4px 6px; border-top: 1px solid #f1f2f8; } .cn-caja td:first-child { text-align: left; font-weight: 600; }
+.cn-caja tr.tot td { font-weight: 700; color: #0003aa; border-top: 2px solid #e2e4f2; }
+.cn-como ol { margin: 0; padding-left: 18px; font-size: 12px; color: #565b85; line-height: 1.55; }
+.cn-sinmes { margin-top: 8px; border: 1px solid #f5d48a; background: #fff8e6; color: #7a4b00; border-radius: 8px; padding: 5px 10px; font-weight: 600; cursor: pointer; width: 100%; }
+.cn-sinmes.on { background: #fff; border-color: #e2e4f2; color: #0003aa; }
+.cn-tabla-wrap { background: #fff; border: 1px solid var(--border, #e2e4f2); border-radius: 12px; overflow: auto; max-height: calc(100vh - 330px); min-height: 260px; }
+.cn-tabla { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+.cn-tabla th { position: sticky; top: 0; z-index: 2; background: #f7f8fc; font-size: 10.5px; text-transform: uppercase; color: #8a8fb0; font-weight: 700; padding: 6px 6px; border-bottom: 1px solid #e2e4f2; white-space: nowrap; text-align: left; }
+.cn-tabla th.n, .cn-tabla td.n { text-align: right; }
+.cn-tabla td { padding: 4px 6px; border-bottom: 1px solid #f1f2f8; white-space: nowrap; }
+.cn-tabla .cn-pn { min-width: 230px; max-width: 290px; white-space: normal; } .cn-tabla .cn-pn b { font-weight: 600; } .cn-tabla .cn-pn small { display: block; font-size: 10.5px; color: #8a8fb0; }
+.cn-tabla tr[data-id] .cn-pn { cursor: pointer; }
+.cn-tabla tr[data-id]:hover td { background: #fafbff; }
+.cn-tabla .cn-s { color: #8a8fb0; } .cn-0 { color: #c3c6dc; }
+.cn-tabla th.cn-hoyth { color: #0003aa; background: #eef0ff; }
+.cn-ed { padding: 2px 3px !important; background: #fbfbff; }
+.cn-ed input { width: 76px; border: 1px solid transparent; background: transparent; border-radius: 6px; padding: 3px 6px; text-align: right; font: inherit; color: #9aa0c4; font-style: italic; }
+.cn-ed.cap input { color: #14173d; font-style: normal; font-weight: 600; } .cn-ed.bo input { color: #15803d; font-style: normal; }
+.cn-ed input:hover { border-color: #d4d7ec; background: #fff; } .cn-ed input:focus { outline: none; border-color: #0003aa; background: #fff; color: #14173d; font-style: normal; box-shadow: 0 0 0 3px #e0e2ff; }
+.cn-grp td { background: #f3f4fb; cursor: pointer; font-size: 12.5px; border-bottom: 1px solid #e6e8f3; }
+.cn-grp td span { color: #8a8fb0; } .cn-grp em { font-style: normal; color: #8a8fb0; font-size: 11px; margin-left: 4px; } .cn-grp.nohover td { cursor: default; }
+.cn-sub td { font-weight: 600; color: #565b85; background: #fafbfe; } .cn-sub.cerrado { display: none; }
+.cn-total td { position: sticky; bottom: 0; background: #0003aa; color: #fff; font-weight: 700; border: 0; }
+.cn-total td .sube, .cn-total td .baja { color: #fff; }
+.cn-pill { display: inline-block; font-size: 10.5px; font-weight: 700; border-radius: 9px; padding: 1px 8px; background: var(--c); color: #14173d; white-space: nowrap; }
+.cn-act { text-align: center; color: #1FAE5A; font-weight: 700; width: 26px; }
+.cn-sinmes-card table input { border: 1px solid #d4d7ec; border-radius: 7px; padding: 3px 6px; font: inherit; width: 120px; } .cn-sinmes-card table input[type=number] { width: 70px; }
+/* Movimientos */
+.cn-movbar { display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 600; flex-wrap: wrap; }
+.cn-movbar > span { font-weight: 400; font-size: 11.5px; color: #8a8fb0; } .cn-movbar small { color: #8a8fb0; font-weight: 400; }
+.cn-ganados { margin-left: auto; background: #e8f6ee; color: #15803d !important; font-weight: 700 !important; border-radius: 8px; padding: 3px 10px; }
+.cn-mov { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 10px; }
+.cn-mov2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; }
+.cn-gd { display: grid; grid-template-columns: 130px 92px 1fr 60px; gap: 8px; align-items: center; font-size: 12px; padding: 4px 0; border-bottom: 1px solid #f1f2f8; cursor: pointer; }
+.cn-gd b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; } .cn-gd span { color: #8a8fb0; font-size: 11px; font-variant-numeric: tabular-nums; }
+.cn-gd-b { position: relative; height: 10px; background: linear-gradient(90deg, transparent calc(50% - .5px), #c3c6dc calc(50% - .5px), #c3c6dc calc(50% + .5px), transparent calc(50% + .5px)); }
+.cn-gd-b i { position: absolute; top: 0; height: 100%; border-radius: 3px; } .cn-gd em { font-style: normal; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cn-lista { max-height: 300px; overflow: auto; }
+.cn-li { display: grid; grid-template-columns: 98px 1fr auto; grid-template-rows: auto auto; column-gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid #f1f2f8; cursor: pointer; }
+.cn-li .cn-tag { grid-row: span 2; } .cn-li b { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cn-li small { font-size: 10.5px; color: #8a8fb0; grid-column: 2; }
+.cn-li > span:last-child { grid-row: 1 / span 2; grid-column: 3; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.cn-tag { font-size: 10.5px; font-weight: 700; border-radius: 8px; padding: 2px 8px; background: color-mix(in srgb, var(--c) 18%, #fff); color: #14173d; border-left: 3px solid var(--c); text-align: center; }
+.cn-evo { position: relative; height: 270px; }
+.cn-vacio-card p { color: #565b85; font-size: 13px; }
+/* Por cerrar */
+.cn-cer-top { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(200px, 1fr); gap: 10px; }
+.cn-cer-k { display: grid; gap: 10px; }
+.cn-leyg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: #565b85; } .cn-leyg i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; vertical-align: -1px; }
+.cn-cer .cn-m { min-width: 52px; font-size: 11.5px; }
+.cn-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+.cn-d { display: inline-block; font-size: 10.5px; font-weight: 700; border-radius: 9px; padding: 1px 8px; background: #eef0f8; color: #565b85; }
+.cn-d.amb { background: #fdf0d8; color: #8a5a00; } .cn-d.rojo { background: #fde2e4; color: #b91c1c; } .cn-d.ok { background: #e8f6ee; color: #15803d; }
+.cn-ppto-g { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.cn-ppto-g label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 700; color: #8a8fb0; text-transform: uppercase; }
+.cn-ppto-g input { border: 1px solid #d4d7ec; border-radius: 7px; padding: 5px 7px; font: inherit; font-size: 13px; }
+@media (max-width: 1250px) { .cn-kpis { grid-template-columns: repeat(3, 1fr); } .cn-tops { grid-template-columns: repeat(2, 1fr); } .cn-main, .cn-mov, .cn-mov2, .cn-cer-top, .cn-pron-top { grid-template-columns: 1fr; } }
+.cn-grpt td { font-weight: 600; color: #14173d; } .cn-grpt td .cn-fl { color: #8a8fb0; display: inline-block; width: 12px; } .cn-grpt td em { font-weight: 400; font-size: 11px; color: #8a8fb0; }
+.cn-grpt.ab td { background: #e9ebf8; } .cn-grpt:hover td { background: #e4e7fa; }
+.cn-venc { color: #c0121d; font-weight: 600; }
+.cn-casc { width: 100%; height: auto; max-height: 300px; display: block; }
+.cn-tabla tr[data-id] td { padding-top: 3px; padding-bottom: 3px; }
+body.cn-men #filter-bar-shared { display: none !important; }
 </style>
 <script>if (/[?&]embebido=1/.test(location.search)) document.documentElement.classList.add('embebido');</script>
 <style>
@@ -3993,6 +4124,15 @@ function migrarClasificacion(p) {
 const DIRECCIONES = ['Infraestructura Pesada', 'Cuentas Nacionales', 'Soluciones'];
 // Qué le toca a CEMEX en la obra
 const MODALIDADES = ['Suministro', 'Suministro y colocación', 'Construcción'];
+const MODALIDADES_CN = ['Acero', 'Concreto', 'Acero+Concreto'];
+// Qué modalidades se ofrecen: en Cuentas Nacionales se suman las de acero y concreto; sin dirección fija, todas
+function modalidadesPara(dir, actual) {
+  const fija = typeof DIRECCION_FIJA !== 'undefined' ? DIRECCION_FIJA : null;
+  const d = dir || fija;
+  const l = d === 'Cuentas Nacionales' || (!fija && !dir) ? MODALIDADES.concat(MODALIDADES_CN) : MODALIDADES.slice();
+  if (actual && !l.includes(actual)) l.push(actual);
+  return l;
+}
 // Cómo se concursa
 const LICITACIONES = ['Licitación de obra', 'Licitación llave en mano'];
 
@@ -4412,7 +4552,8 @@ async function asegurarLibreria(clave) {
 // herramienta: no trae datos adentro. Cada quien entra con sus iniciales y el
 // token del equipo; los cambios se publican y se leen de ahí.
 // ============================================================================
-const GH = { owner: 'MajoSulvaran', repo: 'pipeline-datos', path: 'data.json', branch: 'main' };
+// El dueño de los repositorios sale de la dirección de la página (usuario.github.io): si cambian de cuenta, sigue funcionando
+const GH = { owner: (() => { try { const m = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname); return m ? m[1] : 'MajoSulvaran'; } catch (e) { return 'MajoSulvaran'; } })(), repo: 'pipeline-datos', path: 'data.json', branch: 'main' };
 const AUTH_KEY = 'pipeline_construccion_acceso';
 const API_CONTENIDO = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
 const API_COMMITS = `https://api.github.com/repos/${GH.owner}/${GH.repo}/commits?path=${GH.path}&sha=${GH.branch}&per_page=1`;
@@ -4422,7 +4563,7 @@ let shaRemoto = null;     // sha del data.json que tenemos cargado
 let commitRemoto = null;  // último commit visto, para detectar cambios de otros
 let pollTimer = null;
 let guardando = false;
-const APP_VERSION = '2026-11-26';
+const APP_VERSION = '2026-12-07';
 let versionVieja = false;
 let conteoRemoto = null;
 let fotoRemota = new Map();   // cómo estaba cada obra la última vez que se leyó de GitHub
@@ -4578,7 +4719,25 @@ function fusionarRemoto(remoto) {
     const antes = JSON.parse(fotoMen || '{}');
     rem.escenarios = rem.escenarios || {};
     if (userAuth && loc.escenarios && loc.escenarios[userAuth.iniciales]) rem.escenarios[userAuth.iniciales] = loc.escenarios[userAuth.iniciales];
-    if (JSON.stringify(loc.captura || {}) !== JSON.stringify(antes.captura || {})) { rem.captura = loc.captura; rem.captura_meta = loc.captura_meta; }
+    {
+      // la captura se fusiona celda por celda: varios gerentes capturan a la vez
+      const capA = antes.captura || {}, capL = loc.captura || {}; let toco = false;
+      rem.captura = rem.captura || {};
+      new Set([...Object.keys(capA), ...Object.keys(capL)]).forEach(id => {
+        const a = capA[id] || {}, l = capL[id] || {};
+        new Set([...Object.keys(a), ...Object.keys(l)]).forEach(ym => {
+          if (a[ym] === l[ym]) return;
+          toco = true; rem.captura[id] = rem.captura[id] || {};
+          if (l[ym] === undefined || l[ym] === null || l[ym] === '') delete rem.captura[id][ym]; else rem.captura[id][ym] = l[ym];
+        });
+        if (rem.captura[id] && !Object.keys(rem.captura[id]).length) delete rem.captura[id];
+      });
+      if (toco) rem.captura_meta = loc.captura_meta;
+      const logA = antes.captura_log || {}, logL = loc.captura_log || {};
+      Object.keys(logL).forEach(id => { if (JSON.stringify(logA[id]) !== JSON.stringify(logL[id])) { rem.captura_log = rem.captura_log || {}; rem.captura_log[id] = logL[id]; } });
+      // el Ppto mensual que se capturó aquí no se pierde al publicar
+      ['ppto_vol', 'ppto_cn'].forEach(k => { if (JSON.stringify(loc[k] || {}) !== JSON.stringify(antes[k] || {})) rem[k] = loc[k]; });
+    }
     state.mensualizado = rem;
   }
 
@@ -5364,7 +5523,7 @@ const FILTROS = [
     } },
   { id: 'region',    key: 'regionSel',    label: 'Región',    campo: 'region',
     ops: () => [...new Set(state.projects.map(p => p.region).filter(Boolean))].sort() },
-  { id: 'modalidad', key: 'modalidadSel', label: 'Modalidad', campo: 'modalidad', ops: () => MODALIDADES },
+  { id: 'modalidad', key: 'modalidadSel', label: 'Modalidad', campo: 'modalidad', ops: () => modalidadesPara(null) },
   { id: 'licitacion',key: 'licitacionSel',label: 'Tipo de licitación', campo: 'tipo_licitacion', ops: () => LICITACIONES },
   { id: 'resp',      key: 'respSel',      label: 'Asesor', campo: 'responsable',
     ops: () => [...new Set(state.projects.map(p => nombrePersona(asesorACargo(p))).filter(Boolean))]
@@ -5566,7 +5725,7 @@ function openModal(id = null) {
       <label>Modalidad</label>
       <select id="m-modalidad">
         <option value="">—</option>
-        ${MODALIDADES.map(c => `<option value="${c}" ${p.modalidad === c ? 'selected' : ''}>${c}</option>`).join('')}
+        ${modalidadesPara(p.direccion || (typeof DIRECCION_FIJA !== 'undefined' ? DIRECCION_FIJA : null), p.modalidad).map(c => `<option value="${c}" ${p.modalidad === c ? 'selected' : ''}>${c}</option>`).join('')}
       </select>
     </div>
     <div class="field">
@@ -16594,6 +16753,496 @@ initApp();
   document.addEventListener('click', e => { if (!wrap.contains(e.target)) menu.classList.remove('on'); });
   menu.addEventListener('click', () => setTimeout(() => menu.classList.remove('on'), 0));
 })();
+</script>
+<script>
+// ==========================================================================
+// MENSUALIZADO · CUENTAS NACIONALES (dic-2026)
+// Hecho sobre la Reunión Comercial Semanal de Infraestructura y Gobierno:
+// BE por etapa (Ejecución CDI / Filial, Negociación, Licitación) y la prospección
+// aparte; pronóstico del mes contra BE inicial y S-1 a S-3; qué movió el BE
+// entre fotos semanales; y lo que falta por cerrar con su arranque y desfase.
+// CDI = obras de la Dirección de Construcción de Infraestructura; Filial = obras
+// de clientes de Cuentas Nacionales (como en el "Detalle de pronóstico").
+// Solo se usa en el Pipeline de Cuentas Nacionales; Infraestructura sigue igual.
+// ==========================================================================
+const CN = { vista: 'res', anio: null, met: 'vol', ger: '', cdi: true, pros: false, agr: 'proyecto', cmp: 's1', mes: null, abiertos: null, charts: [], ver: '' };
+const CN_ET = [
+  { k: 'cdi', et: 'Ejecución CDI', c: '#3cbf72', t: '#14173d', foto: 'Ejecución' },
+  { k: 'filial', et: 'Ejecución Filial', c: '#9ed27e', t: '#14173d', foto: 'Ejecución' },
+  { k: 'neg', et: 'Negociación', c: '#ffb469', t: '#14173d', foto: 'Negociación' },
+  { k: 'lic', et: 'Licitación', c: '#f2858d', t: '#14173d', foto: 'Licitación' },
+  { k: 'pro', et: 'Prospección', c: '#2b45e0', t: '#fff', foto: 'Proyecto' }];
+const CN_EJEC = ['cdi', 'filial'], CN_BE = ['cdi', 'filial', 'neg', 'lic'];
+const cnEtq = k => (CN_ET.find(e => e.k === k) || {}).et || k;
+const cnCol = k => (CN_ET.find(e => e.k === k) || {}).c || '#9aa0c4';
+const cnPad = n => String(n).padStart(2, '0');
+const cnMeses = y => Array.from({ length: 12 }, (_, i) => `${y}-${cnPad(i + 1)}`);
+const cnEnBE = k => CN_BE.includes(k) || (CN.pros && k === 'pro');
+
+let CN_IDX = null;
+const cnP = id => { if (!CN_IDX || CN_IDX.n !== state.projects.length) { CN_IDX = new Map(state.projects.map(p => [p.id, p])); CN_IDX.n = state.projects.length; } return CN_IDX.get(id); };
+function cnEtapa(p) {
+  const n = String(p.estatus || '').slice(0, 2);
+  if (['04', '05', '06'].includes(n)) return p.direccion === 'Infraestructura Pesada' ? 'cdi' : 'filial';
+  return { '03': 'neg', '02': 'lic', '01': 'pro' }[n] || null;
+}
+function cnGer(p) { return p.direccion === 'Infraestructura Pesada' ? 'CDI · Construcción' : (nombreCorto(gerenteACargo(p) || '') || 'Sin gerente'); }
+function cnHold(p) { const c = typeof resolverCliente === 'function' ? resolverCliente(p.cliente) : null; return (c && c.c) || String(p.cliente || '').trim() || 'Sin cliente'; }
+function cnDelSet(p) { return !!p && !esCotizacionAlterna(p) && (p.direccion === 'Cuentas Nacionales' || (CN.cdi && p.direccion === 'Infraestructura Pesada')); }
+function cnObras() { return state.projects.filter(p => cnDelSet(p) && cnEtapa(p)); }
+const cnVal = (c, met) => !c ? 0 : (met === 'vol' ? c.vol : met === 'ing' ? c.ing : c.ebitda) || 0;
+
+// ---------- formato ----------
+const cnU = met => met === 'vol' ? 'k m³' : 'M MXN';
+function cnF(v, met, dec) {
+  if (v === null || v === undefined || !isFinite(v)) return '—';
+  if (met === 'vol') { const k = v / 1000; return k.toLocaleString('es-MX', { maximumFractionDigits: dec != null ? dec : (Math.abs(k) >= 10 ? 0 : 1) }); }
+  return v.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+const cnM3 = v => v === null || v === undefined || !isFinite(v) ? '—' : Math.round(v).toLocaleString('es-MX');
+const cnPct = (a, b) => (a && b) ? Math.round((a / b - 1) * 100) : null;
+const cnSigno = v => v > 0 ? '+' : '';
+
+// ---------- cálculo del año ----------
+function cnCalc(y, sinPrevio) {
+  const meses = cnMeses(y), corte = BO ? BO.corteMes : '', met = CN.met;
+  const filas = cnObras().filter(p => !CN.ger || cnGer(p) === CN.ger).map(p => {
+    const et = cnEtapa(p), b = baseObra(p, {}).meses;
+    const m = meses.map(ym => (corte && ym <= corte && !CN_EJEC.includes(et)) ? 0 : cnVal(b[ym], met));
+    return { p, id: p.id, n: p.proyecto, et, ger: cnGer(p), hold: cnHold(p), m, tot: m.reduce((a, v) => a + v, 0), sinMes: !Object.keys(b).length };
+  });
+  const serie = {}; CN_ET.forEach(e => { serie[e.k] = meses.map((_, i) => filas.filter(f => f.et === e.k).reduce((a, f) => a + f.m[i], 0)); });
+  const porEt = {}; CN_ET.forEach(e => { porEt[e.k] = serie[e.k].reduce((a, v) => a + v, 0); });
+  const be = CN_BE.reduce((a, k) => a + porEt[k], 0);
+  const beMes = meses.map((_, i) => CN_BE.reduce((a, k) => a + serie[k][i], 0));
+  const real = BO && corte ? meses.reduce((a, ym, i) => a + (ym <= corte ? serie.cdi[i] + serie.filial[i] : 0), 0) : null;
+  let previo = null, previoMes = null;
+  if (!sinPrevio) { const r = cnCalc(y - 1, true); if (r.be > 0 && r.be >= be * 0.25) { previo = r.be; previoMes = r.beMes; } }
+  const pp = met === 'vol' ? cnPpto(y) : null;
+  const sinMes = filas.filter(f => f.sinMes && f.et !== 'pro' && String(f.p.estatus || '').slice(0, 2) !== '06');
+  const estimadas = filas.filter(f => f.tot && num0(f.p.venta) === null).length;
+  return { y, meses, corte, filas, serie, porEt, be, beMes, real, previo, previoMes, ppto: pp, pptoT: pp ? pp.reduce((a, v) => a + v, 0) : null, sinMes, estimadas };
+}
+function cnPpto(y) { const a = ((mensualizado().ppto_cn || {})[y]); return Array.isArray(a) && a.some(v => v !== null && v !== '') ? a.map(v => (+v || 0) * 1000) : null; }
+
+// ---------- fotos semanales ----------
+function cnFotos() { return (FOTOS || []).slice().sort((a, b) => a.semana.localeCompare(b.semana)); }
+function cnFotoIni(y) { const F = cnFotos().filter(f => f.semana < lunesDe(new Date())); return F.find(f => f.semana >= `${y}-01-01`) || F[F.length - 1] || null; }
+function cnFotosPrev() { const lun = lunesDe(new Date()); return cnFotos().filter(f => f.semana < lun); }
+function cnEtFoto(id, o) { const p = cnP(id); if (!cnDelSet(p)) return null;
+  if (o.et === 'Ejecución') return p.direccion === 'Infraestructura Pesada' ? 'cdi' : 'filial';
+  return { Negociación: 'neg', Licitación: 'lic', Proyecto: 'pro' }[o.et] || null; }
+function cnSumaFoto(f, y, filtroGer) {   // total del año por obra, solo lo que entra al BE
+  const r = new Map(); if (!f) return r; const pre = String(y);
+  Object.entries(f.obras || {}).forEach(([id, o]) => {
+    const k = cnEtFoto(id, o); if (!k || !cnEnBE(k)) return;
+    const p = cnP(id); if (filtroGer && cnGer(p) !== filtroGer) return;
+    const v = Object.entries(o.v || {}).reduce((a, [ym, x]) => a + (ym.startsWith(pre) ? x : 0), 0);
+    const todo = Object.values(o.v || {}).reduce((a, x) => a + x, 0);
+    r.set(id, { id, n: o.n, k, v, todo, g: cnGer(p) });
+  });
+  return r;
+}
+
+// ---------- pestaña ----------
+async function renderCN() {
+  const cont = document.getElementById('men-cont'); if (!cont) return;
+  document.body.classList.add('cn-men');
+  if (!BO && boEstado === 'sin cargar') { cont.innerHTML = '<div class="men-vacio">Preparando el mensualizado…</div>'; await cargarBO(); }
+  if (!FOTOS && userAuth && !fotosCargando) cargarFotos().then(() => { if (document.getElementById('cn')) renderCN(); });
+  CN.charts.forEach(c => { try { c.destroy(); } catch (e) { /* sin acción */ } }); CN.charts = []; CN_IDX = null;
+  CN.anio = CN.anio || new Date().getFullYear();
+  const y = CN.anio, esc = escapeHtml;
+  const gerentes = [...new Set(cnObras().map(cnGer))].sort((a, b) => a.startsWith('CDI') - b.startsWith('CDI') || a.localeCompare(b, 'es'));
+  const anios = [new Date().getFullYear(), new Date().getFullYear() + 1];
+  const vistas = [['res', 'Resumen'], ['pron', 'Pronóstico'], ['mov', 'Movimientos'], ['cer', 'Por cerrar']];
+  cont.innerHTML = `<div class="cn" id="cn">
+    <div class="cn-bar">
+      <div class="cn-tabs">${vistas.map(([k, t]) => `<button type="button" class="${CN.vista === k ? 'on' : ''}" data-cn-v="${k}">${t}</button>`).join('')}</div>
+      <span class="cn-esp"></span>
+      ${['res', 'mov'].includes(CN.vista) ? `<div class="men-seg">${anios.map(a => `<button type="button" class="${a === y ? 'on' : ''}" data-cn-anio="${a}">${a}</button>`).join('')}</div>` : ''}
+      ${['res', 'cer'].includes(CN.vista) ? `<div class="men-seg">${[['vol', 'Volumen'], ['ing', 'Ingreso'], ['ebitda', 'EBITDA']].map(([k, t]) => `<button type="button" class="${CN.met === k ? 'on' : ''}" data-cn-met="${k}">${t}</button>`).join('')}</div>` : ''}
+      <select class="men-sel" data-cn-ger><option value="">Todos los gerentes</option>${gerentes.map(g => `<option ${g === CN.ger ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select>
+      <div class="cn-mas"><button type="button" class="btn btn-ghost btn-sm" data-cn-mas title="Más opciones">⋯</button><div class="cn-pop" hidden>
+        <button data-cn-acc="ppto"><b>Ppto mensual ${y}</b><span>Capturar el presupuesto de Cuentas Nacionales (k m³)</span></button>
+        <button data-cn-acc="ligar"><b>Ligar obras con la BO</b><span>Para que los meses cerrados tomen lo vendido</span></button>
+        <label><b>Cargar BO</b><span>Archivo bo_mensual.json</span><input type="file" accept=".json" hidden data-cn-bo></label>
+        <button data-cn-acc="excel"><b>Exportar a Excel</b><span>Pronóstico mensual por obra, gerente y holding</span></button>
+        <hr><button data-cn-acc="cdi"><b>${CN.cdi ? '✓ ' : ''}Incluir CDI</b><span>Obras de Construcción de Infraestructura</span></button></div></div>
+    </div>
+    <div id="cn-body"></div></div>`;
+  cont.querySelectorAll('[data-cn-v]').forEach(b => b.onclick = () => { CN.vista = b.dataset.cnV; renderCN(); });
+  cont.querySelectorAll('[data-cn-anio]').forEach(b => b.onclick = () => { CN.anio = +b.dataset.cnAnio; renderCN(); });
+  cont.querySelectorAll('[data-cn-met]').forEach(b => b.onclick = () => { CN.met = b.dataset.cnMet; renderCN(); });
+  cont.querySelector('[data-cn-ger]').onchange = e => { CN.ger = e.target.value; renderCN(); };
+  const pop = cont.querySelector('.cn-pop');
+  cont.querySelector('[data-cn-mas]').onclick = e => { e.stopPropagation(); pop.hidden = !pop.hidden; };
+  document.addEventListener('click', function cierra(ev) { if (!pop.contains(ev.target)) { pop.hidden = true; document.removeEventListener('click', cierra); } });
+  pop.querySelectorAll('[data-cn-acc]').forEach(b => b.onclick = () => { pop.hidden = true; const a = b.dataset.cnAcc;
+    if (a === 'ppto') cnPptoModal(y); if (a === 'ligar') abrirLigarBO(); if (a === 'excel') cnExcel(); if (a === 'cdi') { CN.cdi = !CN.cdi; renderCN(); } });
+  pop.querySelector('[data-cn-bo]').onchange = e => e.target.files[0] && subirArchivoBO(e.target.files[0]);
+  const body = document.getElementById('cn-body');
+  try { ({ res: cnResumen, pron: cnPron, mov: cnMov, cer: cnCer })[CN.vista](body); }
+  catch (e) { console.error(e); body.innerHTML = `<div class="men-vacio">No se pudo dibujar esta vista: ${esc(e.message)}</div>`; }
+}
+
+// ---------- RESUMEN ----------
+function cnResumen(body) {
+  const esc = escapeHtml, met = CN.met, y = CN.anio, R = cnCalc(y), U = cnU(met);
+  const aseg = R.porEt.cdi + R.porEt.filial, xc = R.porEt.neg + R.porEt.lic;
+  const crec = cnPct(R.be, R.previo), vsP = cnPct(R.be, R.pptoT);
+  const brecha = R.pptoT != null ? R.pptoT - aseg : null, cob = brecha && brecha > 0 ? xc / brecha : null;
+  const prev = cnFotosPrev(), fA = prev[prev.length - 1] || null, hoyF = fotoActual();
+  const sA = cnSumaFoto(fA, y, CN.ger), sB = cnSumaFoto(hoyF, y, CN.ger);
+  const dSem = fA ? [...sB.values()].reduce((a, o) => a + o.v, 0) - [...sA.values()].reduce((a, o) => a + o.v, 0) : null;
+  const nCamb = fA ? [...new Set([...sA.keys(), ...sB.keys()])].filter(id => Math.abs(((sB.get(id) || {}).v || 0) - ((sA.get(id) || {}).v || 0)) > 0.5).length : 0;
+  const kpi = (t, v, s, col, act, tip) => `<div class="cn-kpi" style="--c:${col}" ${act ? `data-cn-kpi="${act}"` : ''} ${tip ? `title="${esc(tip)}"` : ''}><span>${t}</span><b>${v}</b><p>${s}</p></div>`;
+  // por gerente: BE inicial (primera foto del año) contra hoy, y qué tan asegurado está cada quien
+  const fIni = cnFotoIni(y), sIni = cnSumaFoto(fIni, y);
+  const porG = new Map();
+  R.filas.forEach(f => { const o = porG.get(f.ger) || { g: f.ger, aseg: 0, xc: 0, pro: 0, ini: 0 }; if (CN_EJEC.includes(f.et)) o.aseg += f.tot; else if (f.et === 'pro') o.pro += f.tot; else o.xc += f.tot; porG.set(f.ger, o); });
+  if (met === 'vol') sIni.forEach(o => { if (CN.ger && o.g !== CN.ger) return; const x = porG.get(o.g) || { g: o.g, aseg: 0, xc: 0, pro: 0, ini: 0 }; x.ini += o.v; porG.set(o.g, x); });
+  const gl = [...porG.values()].map(o => ({ ...o, be: o.aseg + o.xc + (CN.pros ? o.pro : 0) })).filter(o => o.be || o.ini).sort((a, b) => b.be - a.be);
+  const mxG = Math.max(1, ...gl.map(o => Math.max(o.be, o.ini)));
+  const leyenda = CN_ET.map(e => { const off = e.k === 'pro' ? !CN.pros : e.k === 'cdi' ? !CN.cdi : false;
+    return `<button type="button" class="cn-ley ${off ? 'off' : ''}" ${['pro', 'cdi'].includes(e.k) ? `data-cn-tog="${e.k}"` : ''} title="${e.k === 'pro' ? 'Prospección: volumen adicional que no está en el BE' : e.k === 'cdi' ? 'Obras de Construcción de Infraestructura' : ''}"><i style="background:${e.c}"></i>${e.et}${e.k === 'pro' ? ' <em>fuera del BE</em>' : ''}</button>`; }).join('')
+    + `${R.previo != null ? `<span class="cn-ley l"><i class="lin" style="border-color:#e0314b"></i>${y - 1}</span>` : ''}${R.ppto ? '<span class="cn-ley l"><i class="lin" style="border-color:#3b4a6b"></i>Ppto</span>' : ''}`;
+  const tops = [['ejec', 'Ejecución', CN_EJEC, '#9ed27e', '#14173d'], ['neg', 'Negociación', ['neg'], '#ffb469', '#14173d'], ['lic', 'Licitación', ['lic'], '#f2858d', '#14173d'], ['pro', 'Prospección', ['pro'], '#2b45e0', '#fff']].map(([t, tit, ks, bg, fg]) => {
+    const m = new Map(); R.filas.filter(f => ks.includes(f.et) && f.tot).forEach(f => { const k = CN.agr === 'holding' ? f.hold : f.n; const o = m.get(k) || { v: 0, id: CN.agr === 'holding' ? '' : f.id, sub: CN.agr === 'holding' ? '' : f.hold }; o.v += f.tot; m.set(k, o); });
+    const l = [...m.entries()].sort((a, b) => b[1].v - a[1].v), tot = l.reduce((a, x) => a + x[1].v, 0), otros = l.slice(5).reduce((a, x) => a + x[1].v, 0);
+    return `<div class="cn-top" data-cn-top="${t}"><div class="cn-top-h"><span style="background:${bg};color:${fg}">${tit}</span><em>${t === 'pro' ? 'fuera del BE' : R.be ? Math.round(tot / R.be * 100) + '% del BE' : ''}</em></div>
+      <table>${l.slice(0, 5).map(([n, o]) => `<tr data-k="${esc(n)}" data-id="${esc(o.id)}"><td title="${esc(n)}">${esc(n)}${o.sub ? `<small>${esc(o.sub)}</small>` : ''}</td><td>${cnF(o.v, met)}</td></tr>`).join('') || '<tr><td class="cn-nada">Sin proyectos</td><td></td></tr>'}
+      ${otros ? `<tr class="otros"><td>Otros ${l.length - 5}</td><td>${cnF(otros, met)}</td></tr>` : ''}<tr class="tot"><td>Total · ${l.length}</td><td>${cnF(tot, met)}</td></tr></table></div>`;
+  }).join('');
+  body.innerHTML = `
+    ${R.sinMes.length ? `<div class="cn-aviso"><b>${R.sinMes.length} proyectos sin mensualizar</b> no suman al BE porque no tienen arranque ni volumen por mes (${cnF(R.sinMes.reduce((a, f) => a + (volCemex(f.p) || 0) * 1000, 0), 'vol')} k m³ en total). <button type="button" data-cn-ir="pron">Completarlos</button></div>` : ''}
+    <div class="cn-kpis">
+      ${kpi(`BE ${y}`, cnF(R.be, met), [crec != null ? `${cnSigno(crec)}${crec}% vs ${y - 1}` : '', vsP != null ? `${cnSigno(vsP)}${vsP}% vs Ppto` : ''].filter(Boolean).join(' · ') || U, '#0003aa', 'be')}
+      ${kpi('Asegurado', cnF(aseg, met), `${R.be ? Math.round(aseg / R.be * 100) : 0}% del BE · CDI ${cnF(R.porEt.cdi, met)} · Filial ${cnF(R.porEt.filial, met)}`, '#3cbf72', 'ejec')}
+      ${kpi('Por cerrar', cnF(xc, met), `Negociación ${cnF(R.porEt.neg, met)} · Licitación ${cnF(R.porEt.lic, met)}`, '#ffb469', 'xc')}
+      ${kpi('Cobertura', cob != null ? cob.toLocaleString('es-MX', { maximumFractionDigits: 1 }) + 'x' : '—', R.pptoT == null ? 'Captura el Ppto en ⋯' : brecha <= 0 ? 'Lo asegurado ya cubre el Ppto' : `por cerrar ÷ brecha de ${cnF(brecha, met)}`, cob == null ? '#9aa0c4' : cob >= 1.5 ? '#1FAE5A' : cob >= 1 ? '#F5A623' : '#E2001A', '', 'Cuántas veces lo que está por cerrar cubre lo que falta para el Ppto (Ppto − asegurado)')}
+      ${kpi('Prospección', cnF(R.porEt.pro, met), `adicional, fuera del BE · ${R.filas.filter(f => f.et === 'pro' && f.tot).length} proyectos`, '#2b45e0', 'pro')}
+      ${kpi('vs semana pasada', dSem == null || met !== 'vol' ? '—' : `<span class="${dSem > 0 ? 'sube' : dSem < 0 ? 'baja' : ''}">${dSem > 0 ? '▲' : dSem < 0 ? '▼' : ''} ${cnF(Math.abs(dSem), 'vol')}</span>`, dSem == null ? 'Se llena con la foto semanal' : met !== 'vol' ? 'En volumen' : `${nCamb} proyectos cambiaron · ver Movimientos`, '#565b85', 'mov')}
+    </div>
+    <div class="cn-main">
+      <div class="cn-card cn-graf"><div class="cn-leyenda">${leyenda}<span class="cn-u">${U}</span></div><div class="cn-charts"><div><canvas id="cnMes"></canvas></div><div class="cn-anual"><canvas id="cnAnual"></canvas></div></div></div>
+      <div class="cn-card cn-gers"><h3>Por gerente <small>${met === 'vol' ? 'BE inicial → hoy' : 'BE'} · clic para filtrar</small></h3>
+        ${gl.map(o => `<div class="cn-g ${CN.ger === o.g ? 'on' : ''}" data-cn-g="${esc(o.g)}"><div class="cn-g-n"><b>${esc(o.g)}</b><span>${cnF(o.be, met)}${met === 'vol' && o.ini ? ` <em class="${o.be - o.ini > 500 ? 'sube' : o.be - o.ini < -500 ? 'baja' : ''}">${o.be - o.ini > 500 ? '▲' : o.be - o.ini < -500 ? '▼' : '='} ${cnF(Math.abs(o.be - o.ini), 'vol')}</em>` : ''}</span></div>
+          <div class="cn-g-b"><i style="width:${o.aseg / mxG * 100}%;background:#9ed27e"></i><i style="width:${o.xc / mxG * 100}%;background:#ffb469"></i>${CN.pros ? `<i style="width:${o.pro / mxG * 100}%;background:#2b45e0"></i>` : ''}${met === 'vol' && o.ini ? `<s style="left:${o.ini / mxG * 100}%" title="BE inicial ${cnF(o.ini, 'vol')}"></s>` : ''}</div></div>`).join('') || '<p class="cn-nada">Sin pronóstico todavía.</p>'}
+        <p class="cn-nota"><i style="background:#9ed27e"></i>asegurado <i style="background:#ffb469"></i>por cerrar ${met === 'vol' ? '<s></s> BE inicial' : ''}${fIni ? ` · foto del ${new Date(fIni.semana + 'T12:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}` : ''}</p></div>
+    </div>
+    <div class="cn-tops-bar">Top por etapa · <div class="men-seg">${[['proyecto', 'Proyecto'], ['holding', 'Holding']].map(([v, t]) => `<button type="button" class="${CN.agr === v ? 'on' : ''}" data-cn-agr="${v}">${t}</button>`).join('')}</div><span>${U} · doble clic para ver el detalle</span>
+      ${met !== 'vol' && R.estimadas ? `<span class="cn-est">${R.estimadas} proyectos sin venta capturada usan el precio y margen promedio de la cartera</span>` : ''}</div>
+    <div class="cn-tops">${tops}</div>`;
+  // eventos
+  body.querySelectorAll('[data-cn-tog]').forEach(b => b.onclick = () => { const k = b.dataset.cnTog; if (k === 'pro') CN.pros = !CN.pros; else CN.cdi = !CN.cdi; renderCN(); });
+  body.querySelectorAll('[data-cn-agr]').forEach(b => b.onclick = () => { CN.agr = b.dataset.cnAgr; renderCN(); });
+  body.querySelectorAll('[data-cn-ir]').forEach(b => b.onclick = () => { CN.vista = b.dataset.cnIr; CN.ver = 'sinmes'; renderCN(); });
+  body.querySelectorAll('[data-cn-g]').forEach(el => { el.onclick = () => { CN.ger = CN.ger === el.dataset.cnG ? '' : el.dataset.cnG; renderCN(); };
+    el.ondblclick = () => cnDrill(`${el.dataset.cnG} · ${y}`, R.filas.filter(f => f.ger === el.dataset.cnG && cnEnBE(f.et))); });
+  body.querySelectorAll('[data-cn-kpi]').forEach(el => el.addEventListener('dblclick', () => {
+    const k = el.dataset.cnKpi; if (k === 'mov') { CN.vista = 'mov'; return renderCN(); }
+    const ks = { be: CN_BE, ejec: CN_EJEC, xc: ['neg', 'lic'], pro: ['pro'] }[k]; cnDrill(el.querySelector('span').textContent + ' ' + y, R.filas.filter(f => ks.includes(f.et)));
+  }));
+  body.querySelector('[data-cn-kpi="mov"]').onclick = () => { CN.vista = 'mov'; renderCN(); };
+  body.querySelectorAll('.cn-top').forEach(t => { const ks = { ejec: CN_EJEC, neg: ['neg'], lic: ['lic'], pro: ['pro'] }[t.dataset.cnTop];
+    t.querySelectorAll('tr').forEach(tr => tr.addEventListener('dblclick', () => { if (tr.dataset.id) return openModal(tr.dataset.id);
+      let l = R.filas.filter(f => ks.includes(f.et)); if (tr.dataset.k && CN.agr === 'holding') l = l.filter(f => f.hold === tr.dataset.k);
+      cnDrill(`${t.querySelector('.cn-top-h span').textContent}${tr.dataset.k ? ' · ' + tr.dataset.k : ''} ${y}`, l); })); });
+  cnGraficas(R, met);
+}
+function cnDrill(tit, filas, i) { drillMen(tit, filas.map(f => ({ id: f.id, n: f.n, c: f.hold, et: cnEtq(f.et), v: i == null ? f.tot : f.m[i] })), CN.met === 'vol' ? 'm³' : 'M MXN'); }
+
+function cnGraficas(R, met) {
+  if (typeof Chart === 'undefined') return;
+  const ets = CN_ET.filter(e => cnEnBE(e.k)), esc1 = v => met === 'vol' ? v / 1000 : v;
+  const f0 = v => met === 'vol' ? Math.round(v).toLocaleString('es-MX') : v.toLocaleString('es-MX', { maximumFractionDigits: v >= 10 ? 0 : 1 });
+  const etiquetas = fmt => ({ id: 'cnEtq', afterDatasetsDraw(ch) {
+    const { ctx } = ch; ctx.save(); ctx.textAlign = 'center'; const tot = [];
+    ch.data.datasets.forEach((ds, di) => { if (ds.type === 'line' || ch.getDatasetMeta(di).hidden) return;
+      ch.getDatasetMeta(di).data.forEach((el, i) => { const v = ds.data[i]; if (!v) return; tot[i] = (tot[i] || 0) + v;
+        if (Math.abs(el.base - el.y) >= 14) { ctx.font = '600 10.5px Outfit'; ctx.textBaseline = 'middle'; ctx.fillStyle = ds.texto; ctx.fillText(fmt(v), el.x, (el.y + el.base) / 2); } }); });
+    ctx.font = '700 11.5px Outfit'; ctx.fillStyle = '#14173d'; ctx.textBaseline = 'bottom';
+    tot.forEach((t, i) => { if (!t) return; let top = Infinity; ch.data.datasets.forEach((ds, di) => { if (ds.type !== 'line' && ds.data[i]) top = Math.min(top, ch.getDatasetMeta(di).data[i].y); });
+      ctx.fillText(fmt(t, true), ch.getDatasetMeta(0).data[i].x, top - 3); });
+    ctx.restore(); } });
+  const base = { maintainAspectRatio: false, animation: { duration: 250 }, layout: { padding: { top: 16 } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${f0(c.parsed.y)} ${cnU(met)}` } } } };
+  const mes = new Chart(document.getElementById('cnMes'), { type: 'bar', plugins: [etiquetas(f0)],
+    data: { labels: MES_ABR.map(m => m[0].toUpperCase() + m.slice(1)), datasets: [
+      ...ets.map(e => ({ label: e.et, data: R.serie[e.k].map(esc1), backgroundColor: e.c, stack: 's', order: 2, texto: e.t, barPercentage: .8, categoryPercentage: .86 })),
+      ...(R.previoMes ? [{ type: 'line', label: String(R.y - 1), data: R.previoMes.map(esc1), borderColor: '#e0314b', borderDash: [7, 5], borderWidth: 2, pointRadius: 0, tension: .3, order: 0 }] : []),
+      ...(R.ppto ? [{ type: 'line', label: 'Ppto', data: R.ppto.map(esc1), borderColor: '#3b4a6b', borderDash: [7, 5], borderWidth: 2, pointRadius: 0, tension: .3, order: 0 }] : [])] },
+    options: { ...base, scales: { x: { stacked: true, grid: { display: false }, ticks: { font: { family: 'Outfit', size: 12, weight: '600' } } }, y: { stacked: true, display: false, grace: '6%' } } } });
+  const tot = ets.reduce((a, e) => a + R.porEt[e.k], 0);
+  const an = new Chart(document.getElementById('cnAnual'), { type: 'bar', plugins: [etiquetas((v, esTot) => esTot ? f0(v) : `${f0(v)} (${tot ? Math.round(v / esc1(tot) * 100) : 0}%)`)],
+    data: { labels: [String(R.y)], datasets: ets.map(e => ({ label: e.et, data: [esc1(R.porEt[e.k])], backgroundColor: e.c, stack: 's', texto: e.t, barPercentage: .92, categoryPercentage: .92 })) },
+    options: { ...base, scales: { x: { stacked: true, grid: { display: false }, ticks: { font: { family: 'Outfit', size: 13, weight: '700' } } }, y: { stacked: true, display: false, grace: '6%' } } } });
+  CN.charts.push(mes, an);
+  const hit = (ch, e) => ch.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true)[0];
+  document.getElementById('cnMes').ondblclick = e => { const h = hit(mes, e); if (!h || h.datasetIndex >= ets.length) return; const et = ets[h.datasetIndex];
+    cnDrill(`${et.et} · ${MES_ABR[h.index]} ${R.y}`, R.filas.filter(f => f.et === et.k && f.m[h.index]), h.index); };
+  document.getElementById('cnAnual').ondblclick = e => { const h = hit(an, e); if (!h) return; const et = ets[h.datasetIndex]; cnDrill(`${et.et} ${R.y}`, R.filas.filter(f => f.et === et.k)); };
+}
+
+// ---------- PRONÓSTICO del mes (como el "Detalle de pronóstico") ----------
+function cnPron(body) {
+  const esc = escapeHtml, hoyM = mesHoy();
+  CN.mes = CN.mes || hoyM; const M = CN.mes, prox = [1, 2, 3].map(i => mesSuma(M, i));
+  const prev = cnFotosPrev(), S = [prev[prev.length - 1], prev[prev.length - 2], prev[prev.length - 3]];
+  const fIni = cnFotoIni(M.slice(0, 4));
+  const corteDia = BO && BO.corte && BO.corte.slice(0, 7) === M ? +BO.corte.slice(8, 10) : 0;
+  const diasMes = new Date(+M.slice(0, 4), +M.slice(5, 7), 0).getDate();
+  const cap = mensualizado().captura, log = mensualizado().captura_log || {}, lun = lunesDe(new Date());
+  const obras = cnObras().filter(p => !CN.ger || cnGer(p) === CN.ger).filter(p => cnEnBE(cnEtapa(p)) || cnEtapa(p) === 'pro');
+  const filas = obras.map(p => {
+    const b = baseObra(p, {}).meses, et = cnEtapa(p), v = ym => b[ym] ? Math.round(b[ym].vol || 0) : 0, fu = ym => b[ym] ? b[ym].fuente : '';
+    const real = BO && (p.bo_frentes || []).length && corteDia ? (boVolObra(p, M) || {}).vol || 0 : null;
+    return { p, id: p.id, et, ger: cnGer(p), hold: cnHold(p), real, tend: real != null ? real * diasMes / corteDia : null,
+      ini: fIni ? valFoto(fIni, p.id, M, 'v') : null, s: S.map(f => f ? valFoto(f, p.id, M, 'v') : null), hoy: v(M), fHoy: fu(M), prox: prox.map(v), fProx: prox.map(fu),
+      anio: Object.keys(b).filter(ym => ym.startsWith(M.slice(0, 4))).reduce((a, ym) => a + (b[ym].vol || 0), 0),
+      sinMes: !Object.keys(b).length, act: log[p.id] && log[p.id].fecha >= lun ? log[p.id] : null, capt: cap[p.id] || {} };
+  });
+  const grupos = new Map(); filas.forEach(f => { const g = grupos.get(f.ger) || []; g.push(f); grupos.set(f.ger, g); });
+  if (!CN.abiertos) CN.abiertos = new Set(CN.ger ? [CN.ger] : []);
+  const sum = (l, k, i) => l.reduce((a, f) => a + ((i == null ? f[k] : (f[k] || [])[i]) || 0), 0);
+  const conDato = (l, k, i) => l.some(f => (i == null ? f[k] : (f[k] || [])[i]) != null);
+  const caja = [['CDI', filas.filter(f => f.et === 'cdi')], ['Filial', filas.filter(f => f.et === 'filial')], ['Por cerrar', filas.filter(f => ['neg', 'lic'].includes(f.et))]].map(([t, l]) => [t, l]).concat([['Total', filas.filter(f => cnEnBE(f.et))]]);
+  const sinMes = filas.filter(f => f.sinMes && f.et !== 'pro');
+  const verSin = CN.ver === 'sinmes';
+  const hayBO = filas.some(f => f.real != null);
+  const etiqM = ym => `${MES_ABR[+ym.slice(5, 7) - 1]} ${ym.slice(2, 4)}`;
+  const delta = d => d == null ? '' : Math.abs(d) < 1 ? '<span class="cn-0">—</span>' : `<span class="${d > 0 ? 'sube' : 'baja'}">${d > 0 ? '+' : '−'}${cnM3(Math.abs(d))}</span>`;
+  const celdaIn = (f, ym, val, fu) => `<td class="cn-ed ${fu === 'captura' ? 'cap' : fu === 'bo' ? 'bo' : ''}"><input data-cn-in="${esc(f.id)}|${ym}" value="${val ? cnM3(val) : ''}" placeholder="–" ${fu === 'bo' ? 'disabled title="Mes cerrado: viene de la BO"' : ''}></td>`;
+  const fila = f => `<tr data-id="${esc(f.id)}"><td class="cn-pn"><b>${esc(f.p.proyecto)}</b><small>${esc(f.hold)}</small></td><td><span class="cn-pill" style="--c:${cnCol(f.et)};color:${f.et === 'pro' ? '#fff' : '#14173d'}">${esc(cnEtq(f.et).replace('Ejecución ', ''))}</span></td>
+    ${hayBO ? `<td class="n">${f.real != null ? cnM3(f.real) : '<span class="cn-0">—</span>'}</td><td class="n">${f.tend != null ? cnM3(f.tend) : '<span class="cn-0">—</span>'}</td>` : ''}
+    <td class="n">${f.ini != null ? cnM3(f.ini) : '—'}</td>${f.s.map(v => `<td class="n cn-s">${v != null ? cnM3(v) : '—'}</td>`).join('')}
+    ${celdaIn(f, M, f.hoy, f.fHoy)}<td class="n">${delta(f.s[0] != null ? f.hoy - f.s[0] : null)}</td><td class="n">${delta(f.ini != null ? f.hoy - f.ini : null)}</td>
+    ${f.prox.map((v, i) => celdaIn(f, prox[i], v, f.fProx[i])).join('')}<td class="n"><b>${cnM3(f.anio)}</b></td>
+    <td class="cn-act">${f.act ? `<span title="Actualizado el ${esc(f.act.fecha)} por ${esc(f.act.por)}">✓</span>` : ''}</td></tr>`;
+  const totalFila = (l, t, cls, attr) => `<tr class="${cls}" ${attr || ''}><td class="cn-pn" colspan="2">${t}</td>${hayBO ? `<td class="n">${conDato(l, 'real') ? cnM3(sum(l, 'real')) : '—'}</td><td class="n">${conDato(l, 'tend') ? cnM3(sum(l, 'tend')) : '—'}</td>` : ''}
+    <td class="n">${conDato(l, 'ini') ? cnM3(sum(l, 'ini')) : '—'}</td>${[0, 1, 2].map(i => `<td class="n cn-s">${conDato(l, 's', i) ? cnM3(sum(l, 's', i)) : '—'}</td>`).join('')}
+    <td class="n"><b>${cnM3(sum(l, 'hoy'))}</b></td><td class="n">${conDato(l, 's', 0) ? delta(sum(l, 'hoy') - sum(l, 's', 0)) : ''}</td><td class="n">${conDato(l, 'ini') ? delta(sum(l, 'hoy') - sum(l, 'ini')) : ''}</td>
+    ${[0, 1, 2].map(i => `<td class="n">${cnM3(sum(l, 'prox', i))}</td>`).join('')}<td class="n"><b>${cnM3(sum(l, 'anio'))}</b></td><td class="cn-act">${l.filter(f => f.act).length ? `${l.filter(f => f.act).length}/${l.length}` : ''}</td></tr>`;
+  const orden = [...grupos.keys()].sort((a, b) => a.startsWith('CDI') - b.startsWith('CDI') || sum(grupos.get(b), 'hoy') - sum(grupos.get(a), 'hoy'));
+  body.innerHTML = `
+    <div class="cn-pron-top">
+      <div class="cn-card cn-caja"><div class="cn-mesnav"><button type="button" data-cn-mes="-1">‹</button><b>${MES_LARGO[+M.slice(5, 7) - 1]} ${M.slice(0, 4)}</b><button type="button" data-cn-mes="1">›</button>${M !== hoyM ? '<button type="button" class="cn-hoy" data-cn-mes="0">Este mes</button>' : ''}<span>m³</span></div>
+        <table><thead><tr><th></th>${hayBO ? '<th>Real</th><th>Tendencia</th>' : ''}<th>BE inicial</th><th>S-1</th><th>Hoy</th><th>vs S-1</th><th>vs BE ini</th></tr></thead><tbody>
+        ${caja.map(([t, l]) => `<tr class="${t === 'Total' ? 'tot' : ''}"><td>${t}</td>${hayBO ? `<td>${conDato(l, 'real') ? cnM3(sum(l, 'real')) : '—'}</td><td>${conDato(l, 'tend') ? cnM3(sum(l, 'tend')) : '—'}</td>` : ''}<td>${conDato(l, 'ini') ? cnM3(sum(l, 'ini')) : '—'}</td>
+          <td>${conDato(l, 's', 0) ? cnM3(sum(l, 's', 0)) : '—'}</td><td><b>${cnM3(sum(l, 'hoy'))}</b></td><td>${conDato(l, 's', 0) ? delta(sum(l, 'hoy') - sum(l, 's', 0)) : '—'}</td><td>${conDato(l, 'ini') ? delta(sum(l, 'hoy') - sum(l, 'ini')) : '—'}</td></tr>`).join('')}</tbody></table></div>
+      <div class="cn-card cn-como"><h3>Cómo se usa</h3><ol><li>Escribe en <b>Hoy</b> y en los meses siguientes el volumen que esperas (m³). Se guarda solo.</li><li>Cada lunes se toma la foto: así salen S-1, S-2 y S-3 y la variación.</li><li>✓ = el proyecto se actualizó esta semana.</li></ol>
+        ${sinMes.length ? `<button type="button" class="cn-sinmes ${verSin ? 'on' : ''}" data-cn-sin>${verSin ? 'Ver todos' : `${sinMes.length} sin mensualizar · completar`}</button>` : ''}</div>
+    </div>
+    ${verSin ? cnSinMesHtml(sinMes) : `<div class="cn-tabla-wrap"><table class="cn-tabla"><thead><tr><th class="cn-pn">Proyecto</th><th>Etapa</th>${hayBO ? '<th class="n">Real</th><th class="n">Tend.</th>' : ''}<th class="n">BE ini</th><th class="n cn-s">S-1</th><th class="n cn-s">S-2</th><th class="n cn-s">S-3</th>
+      <th class="n cn-hoyth">Hoy ✎</th><th class="n">vs S-1</th><th class="n">vs BE ini</th>${prox.map(ym => `<th class="n cn-hoyth">${etiqM(ym)} ✎</th>`).join('')}<th class="n">Año</th><th></th></tr></thead>
+      <tbody>${orden.map(g => { const l = grupos.get(g).sort((a, b) => b.hoy - a.hoy || b.anio - a.anio), ab = CN.abiertos.has(g) || orden.length === 1;
+        return totalFila(l, `<span class="cn-fl">${ab ? '▾' : '▸'}</span> <b>${esc(g)}</b> <em>${l.length}</em>`, 'cn-grp cn-grpt' + (ab ? ' ab' : ''), `data-cn-grp="${esc(g)}"`) + (ab ? l.map(fila).join('') : ''); }).join('')}
+      ${totalFila(filas.filter(f => cnEnBE(f.et)), 'Total BE', 'cn-total')}</tbody></table></div>`}`;
+  body.querySelectorAll('[data-cn-mes]').forEach(b => b.onclick = () => { const d = +b.dataset.cnMes; CN.mes = d ? mesSuma(CN.mes, d) : hoyM; renderCN(); });
+  body.querySelectorAll('[data-cn-grp]').forEach(tr => tr.onclick = () => { const g = tr.dataset.cnGrp; CN.abiertos.has(g) ? CN.abiertos.delete(g) : CN.abiertos.add(g); renderCN(); });
+  const sb = body.querySelector('[data-cn-sin]'); if (sb) sb.onclick = () => { CN.ver = verSin ? '' : 'sinmes'; renderCN(); };
+  body.querySelectorAll('.cn-tabla tr[data-id] .cn-pn').forEach(td => td.ondblclick = () => openModal(td.parentElement.dataset.id));
+  body.querySelectorAll('[data-cn-in]').forEach(inp => { inp.onfocus = () => inp.select();
+    inp.onkeydown = e => { if (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const l = [...body.querySelectorAll('[data-cn-in]')].filter(x => x.dataset.cnIn.split('|')[1] === inp.dataset.cnIn.split('|')[1]);
+      const i = l.indexOf(inp); const sig = l[i + (e.key === 'ArrowUp' ? -1 : 1)]; inp.blur(); if (sig) sig.focus(); } };
+    inp.onchange = () => cnCapturar(inp.dataset.cnIn, inp.value); });
+  if (verSin) cnLigarSinMes(body);
+}
+const MES_LARGO = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+let cnGuardarT = null;
+function cnCapturar(clave, valor) {
+  const [id, ym] = clave.split('|'), p = cnP(id); if (!p) return;
+  const m = mensualizado(), v = String(valor).replace(/[^\d.-]/g, '');
+  if (!m.captura[id]) m.captura[id] = {};
+  if (v === '') delete m.captura[id][ym]; else m.captura[id][ym] = Math.round(+v);
+  if (!Object.keys(m.captura[id]).length) delete m.captura[id];
+  m.captura_log = m.captura_log || {}; m.captura_log[id] = { fecha: new Date().toISOString().slice(0, 10), por: yo() };
+  m.captura_meta = { fecha: new Date().toISOString(), por: yo(), archivo: 'Mensualizado CN' };
+  clearTimeout(cnGuardarT); cnGuardarT = setTimeout(() => saveState(`Actualizó el pronóstico mensual de ${p.proyecto}`), 2500);
+  renderCN();
+}
+// Proyectos sin mensualizar: arranque y duración aquí mismo
+function cnSinMesHtml(l) {
+  const esc = escapeHtml;
+  return `<div class="cn-card cn-sinmes-card"><h3>Proyectos sin mensualizar <small>con arranque y duración, su volumen se reparte solo entre los meses; después puedes afinar mes por mes</small></h3>
+    <table class="cn-tabla"><thead><tr><th class="cn-pn">Proyecto</th><th>Gerente</th><th>Etapa</th><th class="n">Volumen CEMEX m³</th><th>Arranque</th><th>Meses</th></tr></thead><tbody>
+    ${l.sort((a, b) => (volCemex(b.p) || 0) - (volCemex(a.p) || 0)).map(f => `<tr data-id="${esc(f.id)}"><td class="cn-pn"><b>${esc(f.p.proyecto)}</b><small>${esc(f.hold)}</small></td><td>${esc(f.ger)}</td>
+      <td><span class="cn-pill" style="--c:${cnCol(f.et)}">${esc(cnEtq(f.et).replace('Ejecución ', ''))}</span></td><td class="n">${volCemex(f.p) ? cnM3(volCemex(f.p) * 1000) : '<span class="cn-0">sin volumen</span>'}</td>
+      <td><input type="month" data-cn-arr="${esc(f.id)}" value="${esc(f.p.fecha_arranque || '')}"></td><td><input type="number" min="1" max="120" data-cn-dur="${esc(f.id)}" value="${esc(f.p.duracion_meses || '')}" placeholder="12"></td></tr>`).join('')}</tbody></table></div>`;
+}
+function cnLigarSinMes(body) {
+  const guarda = (id, k, v) => { const p = cnP(id); if (!p) return; if (k === 'arr') p.fecha_arranque = v || null; else p.duracion_meses = v ? +v : null;
+    p.fecha_update = new Date().toISOString().slice(0, 10); clearTimeout(cnGuardarT); cnGuardarT = setTimeout(() => saveState('Completó arranque y duración desde el Mensualizado de Cuentas Nacionales'), 2500); };
+  body.querySelectorAll('[data-cn-arr]').forEach(i => i.onchange = () => guarda(i.dataset.cnArr, 'arr', i.value));
+  body.querySelectorAll('[data-cn-dur]').forEach(i => i.onchange = () => guarda(i.dataset.cnDur, 'dur', i.value));
+}
+
+// ---------- MOVIMIENTOS: qué cambió el BE entre dos fotos ----------
+function cnMov(body) {
+  const esc = escapeHtml, y = CN.anio, F = cnFotos(), prev = cnFotosPrev();
+  const opciones = [['s1', 'Semana pasada', prev[prev.length - 1]], ['s4', 'Hace 4 semanas', prev[prev.length - 4]], ['ini', 'BE inicial', cnFotoIni(y)]].filter(o => o[2]);
+  if (!opciones.length) { body.innerHTML = `<div class="cn-card cn-vacio-card"><h3>Movimientos</h3><p>Todavía no hay fotos semanales. La primera se toma sola al abrir el Mensualizado; desde la segunda semana aquí se ve qué subió, qué bajó y por qué.</p></div>`; return; }
+  if (!opciones.some(o => o[0] === CN.cmp)) CN.cmp = opciones[0][0];
+  const fA = opciones.find(o => o[0] === CN.cmp)[2], fB = fotoActual();
+  const A = cnSumaFoto(fA, y, CN.ger), B = cnSumaFoto(fB, y, CN.ger);
+  const tA = [...A.values()].reduce((a, o) => a + o.v, 0), tB = [...B.values()].reduce((a, o) => a + o.v, 0);
+  const lista = [...new Set([...A.keys(), ...B.keys()])].map(id => {
+    const a = A.get(id), b = B.get(id), va = a ? a.v : 0, vb = b ? b.v : 0, d = vb - va, ta = a ? a.todo : 0, tb = b ? b.todo : 0;
+    let tipo = null; if (Math.abs(d) < 1) tipo = null;
+    else if (!va) tipo = 'nuevo'; else if (!vb && (!b || tb < ta * 0.9)) tipo = 'salio';
+    else if (Math.abs(tb - ta) <= Math.max(1, Math.abs(d) * 0.1)) tipo = 'movio'; else tipo = d > 0 ? 'sube' : 'baja';
+    const ganado = a && b && a.k && !CN_EJEC.includes(a.k) && CN_EJEC.includes(b.k);
+    const p = cnP(id);
+    return { id, n: (b || a).n, g: (b || a).g, hold: p ? cnHold(p) : '', ka: a && a.k, kb: b && b.k, va, vb, d, tipo, ganado };
+  });
+  const TIP = { nuevo: ['Entraron', '#1FAE5A'], sube: ['Subieron', '#7fd3a0'], baja: ['Bajaron', '#f2858d'], movio: ['Cambio de año', '#F5A623'], salio: ['Salieron', '#E2001A'] };
+  const porT = Object.fromEntries(Object.keys(TIP).map(k => [k, lista.filter(x => x.tipo === k).reduce((a, x) => a + x.d, 0)]));
+  // cascada
+  const pasos = [['ini', `BE ${new Date(fA.semana + 'T12:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}`, tA], ...Object.keys(TIP).map(k => [k, TIP[k][0], porT[k]]), ['fin', 'BE hoy', tB]];
+  const corr = (() => { let acc = tA; return pasos.slice(1, -1).map(p => (acc += p[2])); })();
+  const hi = Math.max(tA, tB, ...corr), lo0 = Math.min(tA, tB, ...corr), rango = Math.max(hi - lo0, hi * 0.02, 1);
+  const mn = Math.max(0, lo0 - rango * 1.6), mx = hi + rango * 0.25;
+  const W = 640, H = 230, top = 22, bot = 40;
+  const yv = v => top + (1 - (v - mn) / (mx - mn)) * (H - top - bot), bw = W / pasos.length * 0.62;
+  let acc = 0; const conec = [];
+  const barras = pasos.map((p, i) => { const x = W / pasos.length * i + (W / pasos.length - bw) / 2; let y0, y1, col;
+    if (p[0] === 'ini' || p[0] === 'fin') { y0 = mn; y1 = p[2]; acc = p[0] === 'ini' ? p[2] : acc; col = '#0003aa'; }
+    else { y0 = acc; y1 = acc + p[2]; acc = y1; col = TIP[p[0]][1]; }
+    const yt = yv(Math.max(y0, y1)), hh = Math.max(1.5, Math.abs(yv(y0) - yv(y1)));
+    if (i < pasos.length - 1) { const xs = x + bw, xe = W / pasos.length * (i + 1) + (W / pasos.length - bw) / 2; conec.push(`<line x1="${xs}" x2="${xe}" y1="${yv(acc)}" y2="${yv(acc)}" stroke="#c3c6dc" stroke-dasharray="3 3"/>`); }
+    return `<g data-cn-paso="${p[0]}" style="cursor:pointer"><rect x="${x}" y="${yt}" width="${bw}" height="${hh}" rx="4" fill="${col}" opacity="${p[2] || p[0] === 'ini' || p[0] === 'fin' ? 1 : .25}"/>
+      <text x="${x + bw / 2}" y="${yt - 5}" text-anchor="middle" font-size="12" font-weight="700" fill="#14173d">${p[0] === 'ini' || p[0] === 'fin' ? cnF(p[2], 'vol') : (p[2] > 0 ? '+' : p[2] < 0 ? '−' : '') + cnF(Math.abs(p[2]), 'vol')}</text>
+      <text x="${x + bw / 2}" y="${H - bot + 16}" text-anchor="middle" font-size="11" fill="#565b85" font-weight="600">${p[1]}</text>
+      <text x="${x + bw / 2}" y="${H - bot + 30}" text-anchor="middle" font-size="10" fill="#8a8fb0">${['ini', 'fin'].includes(p[0]) ? '' : lista.filter(z => z.tipo === p[0]).length + ' proy.'}</text></g>`; }).join('');
+  const ganados = lista.filter(x => x.ganado);
+  // por gerente
+  const porG = new Map(); lista.forEach(x => { const o = porG.get(x.g) || { g: x.g, a: 0, b: 0 }; o.a += x.va; o.b += x.vb; porG.set(x.g, o); });
+  const gl = [...porG.values()].sort((a, b) => Math.abs(b.b - b.a) - Math.abs(a.b - a.a)), mxD = Math.max(1, ...gl.map(o => Math.abs(o.b - o.a)));
+  // evolución por etapa a lo largo de las fotos del año
+  const fy = F.filter(f => f.semana >= `${y - 1}-12-01` && f.semana <= `${y}-12-31`).slice(-26);
+  const evo = fy.map(f => { const s = cnSumaFoto(f, y, CN.ger), o = { semana: f.semana }; CN_ET.forEach(e => { o[e.k] = [...s.values()].filter(x => x.k === e.k).reduce((a, x) => a + x.v, 0); }); return o; });
+  const camb = lista.filter(x => x.tipo).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+  body.innerHTML = `
+    <div class="cn-movbar">Comparar contra <div class="men-seg">${opciones.map(([k, t, f]) => `<button type="button" class="${CN.cmp === k ? 'on' : ''}" data-cn-cmp="${k}">${t} <small>${new Date(f.semana + 'T12:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}</small></button>`).join('')}</div>
+      <span>BE ${y} en k m³ · ${CN.pros ? 'incluye prospección' : 'sin prospección'}</span>${ganados.length ? `<span class="cn-ganados">★ ${ganados.length} ${ganados.length === 1 ? 'proyecto pasó' : 'proyectos pasaron'} a Ejecución · ${cnF(ganados.reduce((a, x) => a + x.vb, 0), 'vol')} k m³</span>` : ''}</div>
+    <div class="cn-mov">
+      <div class="cn-card"><h3>¿Por qué cambió el BE? <small>clic en una barra para ver sus proyectos</small></h3><svg viewBox="0 0 ${W} ${H}" class="cn-casc">${conec.join('')}${barras}<line x1="0" x2="${W}" y1="${H - bot}" y2="${H - bot}" stroke="#e2e4f2"/><text x="2" y="${H - bot - 4}" font-size="9" fill="#9aa0c4">eje desde ${cnF(mn, 'vol')}</text></svg></div>
+      <div class="cn-card"><h3>Por gerente <small>k m³</small></h3>
+        ${gl.map(o => { const d = o.b - o.a; return `<div class="cn-gd" data-cn-g2="${esc(o.g)}"><b title="${esc(o.g)}">${esc(o.g)}</b><span>${cnF(o.a, 'vol')} → ${cnF(o.b, 'vol')}</span>
+          <div class="cn-gd-b"><i style="${d >= 0 ? 'left:50%' : `right:50%`};width:${Math.abs(d) / mxD * 50}%;background:${d >= 0 ? '#1FAE5A' : '#E2001A'}"></i></div><em class="${d > 0 ? 'sube' : d < 0 ? 'baja' : ''}">${Math.abs(d) < 500 ? '=' : (d > 0 ? '+' : '−') + cnF(Math.abs(d), 'vol')}</em></div>`; }).join('') || '<p class="cn-nada">Sin datos.</p>'}</div>
+    </div>
+    <div class="cn-mov2">
+      <div class="cn-card"><h3>Lo que más se movió <small>${camb.length} proyectos con cambio</small></h3><div class="cn-lista">
+        ${camb.slice(0, 14).map(x => `<div class="cn-li" data-id="${esc(x.id)}"><span class="cn-tag" style="--c:${TIP[x.tipo][1]}">${TIP[x.tipo][0]}</span><b title="${esc(x.n)}">${esc(x.n)}</b><small>${esc(x.g)}${x.ganado ? ' · ★ ganado' : ''}</small>
+          <span class="${x.d > 0 ? 'sube' : 'baja'}">${x.d > 0 ? '+' : '−'}${cnM3(Math.abs(x.d))} m³</span></div>`).join('') || '<p class="cn-nada">Sin cambios entre estas fotos.</p>'}</div></div>
+      <div class="cn-card"><h3>Evolución del BE ${y} <small>por etapa, foto a foto · k m³</small></h3>${evo.length > 1 ? '<div class="cn-evo"><canvas id="cnEvo"></canvas></div>' : '<p class="cn-nada">Se arma con dos o más fotos semanales.</p>'}</div>
+    </div>`;
+  body.querySelectorAll('[data-cn-cmp]').forEach(b => b.onclick = () => { CN.cmp = b.dataset.cnCmp; renderCN(); });
+  body.querySelectorAll('[data-cn-paso]').forEach(g => g.onclick = () => { const k = g.dataset.cnPaso; const l = ['ini', 'fin'].includes(k) ? lista : lista.filter(x => x.tipo === k);
+    drillMen(`${k === 'ini' || k === 'fin' ? 'Todos los cambios' : TIP[k][0]} · BE ${y}`, l.map(x => ({ id: x.id, n: x.n, c: x.g, et: (x.kb ? cnEtq(x.kb) : cnEtq(x.ka)), v: x.d })), 'm³'); });
+  body.querySelectorAll('[data-cn-g2]').forEach(el => el.ondblclick = () => drillMen(`${el.dataset.cnG2} · cambios`, lista.filter(x => x.g === el.dataset.cnG2 && x.tipo).map(x => ({ id: x.id, n: x.n, c: x.hold, et: TIP[x.tipo][0], v: x.d })), 'm³'));
+  body.querySelectorAll('.cn-li[data-id]').forEach(el => el.ondblclick = () => openModal(el.dataset.id));
+  if (evo.length > 1 && typeof Chart !== 'undefined') {
+    const ets = CN_ET.filter(e => cnEnBE(e.k));
+    CN.charts.push(new Chart(document.getElementById('cnEvo'), { type: 'line',
+      data: { labels: evo.map(o => new Date(o.semana + 'T12:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })),
+        datasets: ets.map(e => ({ label: e.et, data: evo.map(o => o[e.k] / 1000), backgroundColor: e.c, borderColor: e.c, fill: true, pointRadius: 0, tension: .25, borderWidth: 1 })) },
+      options: { maintainAspectRatio: false, animation: { duration: 250 }, plugins: { legend: { display: true, position: 'bottom', labels: { boxWidth: 10, font: { family: 'Outfit', size: 11 } } } },
+        scales: { x: { grid: { display: false }, ticks: { font: { family: 'Outfit', size: 10 }, maxRotation: 0, autoSkip: true } }, y: { stacked: true, beginAtZero: true, ticks: { font: { family: 'Outfit', size: 10 } } } } } }));
+  }
+}
+
+// ---------- POR CERRAR: negociación y licitación, cuándo arrancan y cuánto se han corrido ----------
+function cnCer(body) {
+  const esc = escapeHtml, met = CN.met, m0 = mesHoy(), meses = Array.from({ length: 12 }, (_, i) => mesSuma(m0, i)), y = +m0.slice(0, 4);
+  const etqM = ym => `${MES_ABR[+ym.slice(5, 7) - 1][0].toUpperCase() + MES_ABR[+ym.slice(5, 7) - 1].slice(1)}${ym.endsWith('-01') || ym === m0 ? ' ' + ym.slice(2, 4) : ''}`;
+  const ks = ['neg', 'lic'].concat(CN.pros ? ['pro'] : []);
+  const fIni = cnFotoIni(y);
+  const primer = o => { const l = Object.keys(o || {}).filter(ym => (o[ym] || 0) > 0).sort(); return l[0] || null; };
+  const difMes = (a, b) => (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5, 7) - +a.slice(5, 7));
+  const filas = cnObras().filter(p => ks.includes(cnEtapa(p)) && (!CN.ger || cnGer(p) === CN.ger)).map(p => {
+    const b = baseObra(p, {}), et = cnEtapa(p), volM = Object.fromEntries(Object.entries(b.meses).map(([ym, c]) => [ym, c.vol || 0]));
+    const arr = primer(volM) || (mesValido(p.fecha_arranque) ? p.fecha_arranque : null), ini = fIni && fIni.obras[p.id] ? primer(fIni.obras[p.id].v) : null;
+    const m = meses.map(ym => cnVal(b.meses[ym], met));
+    return { p, id: p.id, et, ger: cnGer(p), hold: cnHold(p), arr, desf: arr && ini ? difMes(ini, arr) : null, m, anio: m.reduce((a, v) => a + v, 0), todo: Object.values(volM).reduce((a, v) => a + v, 0) || (volCemex(p) || 0) * 1000 };
+  });
+  const grupos = new Map(); filas.forEach(f => { const g = grupos.get(f.ger) || []; g.push(f); grupos.set(f.ger, g); });
+  const orden = [...grupos.keys()].sort((a, b) => grupos.get(b).reduce((s, f) => s + f.anio, 0) - grupos.get(a).reduce((s, f) => s + f.anio, 0));
+  const pal = ['#0003aa', '#4f55d9', '#8f94ec', '#00a3e0', '#7c3aed', '#c026d3', '#0f766e', '#b45309', '#64748b'];
+  const colG = g => g.startsWith('CDI') ? '#3cbf72' : pal[orden.indexOf(g) % pal.length];
+  // arranques por mes (volumen total del proyecto en su mes de arranque)
+  const arrMes = orden.map(g => ({ g, v: meses.map((ym, i) => grupos.get(g).filter(f => f.arr === ym || (i === 0 && f.arr && f.arr < ym)).reduce((a, f) => a + f.todo, 0)) }));
+  const atrasados = filas.filter(f => f.arr && f.arr < m0);
+  const mxA = Math.max(1, ...meses.map((_, i) => arrMes.reduce((a, o) => a + o.v[i], 0)));
+  const desfasados = filas.filter(f => f.desf >= 3), sinFecha = filas.filter(f => !f.arr);
+  const mxM = Math.max(1, ...filas.flatMap(f => f.m));
+  const tint = v => v ? `background:color-mix(in srgb,#ffb469 ${Math.round(12 + v / mxM * 70)}%,#fff)` : '';
+  const pillD = d => d == null ? '<span class="cn-0">—</span>' : d <= 0 ? (d < 0 ? `<span class="cn-d ok">${-d} m antes</span>` : '<span class="cn-0">a tiempo</span>') : `<span class="cn-d ${d >= 6 ? 'rojo' : d >= 3 ? 'amb' : ''}">${d} ${d === 1 ? 'mes' : 'meses'}</span>`;
+  const fval = v => met === 'vol' ? (v ? cnM3(v) : '') : (v ? v.toLocaleString('es-MX', { maximumFractionDigits: 1 }) : '');
+  body.innerHTML = `
+    <div class="cn-cer-top">
+      <div class="cn-card"><h3>¿Cuándo arrancan? <small>volumen total de cada proyecto en su mes de arranque · k m³${atrasados.length ? ` · ${atrasados.length} con arranque ya vencido van en el primer mes` : ''}</small></h3>
+        <svg viewBox="0 0 720 170" style="width:100%;height:auto">${meses.map((ym, i) => { let y0 = 140; const x = 10 + i * 59;
+          return arrMes.map(o => { const v = o.v[i]; if (!v) return ''; const h = v / mxA * 118; y0 -= h; return `<rect x="${x}" y="${y0}" width="44" height="${h}" fill="${colG(o.g)}" data-cn-arrm="${ym}"><title>${esc(o.g)}: ${cnF(v, 'vol')} k m³</title></rect>`; }).join('')
+            + `<text x="${x + 22}" y="${y0 - 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#14173d">${arrMes.reduce((a, o) => a + o.v[i], 0) ? cnF(arrMes.reduce((a, o) => a + o.v[i], 0), 'vol') : ''}</text>
+            <text x="${x + 22}" y="158" text-anchor="middle" font-size="11" fill="#565b85" font-weight="600">${i === 0 && atrasados.length ? 'Ya / ' : ''}${etqM(ym)}</text>`; }).join('')}</svg>
+        <div class="cn-leyg">${orden.map(g => `<span><i style="background:${colG(g)}"></i>${esc(g)}</span>`).join('')}</div></div>
+      <div class="cn-cer-k">
+        <div class="cn-kpi" style="--c:#ffb469"><span>Próximos 12 meses</span><b>${cnF(filas.reduce((a, f) => a + f.anio, 0), met)}</b><p>${filas.length} proyectos por cerrar · ${cnU(met)}</p></div>
+        <div class="cn-kpi" style="--c:${desfasados.length ? '#E2001A' : '#1FAE5A'}"><span>Se han corrido</span><b>${desfasados.length}</b><p>3 meses o más contra el BE inicial</p></div>
+        <div class="cn-kpi" style="--c:#9aa0c4"><span>Sin fecha</span><b>${sinFecha.length}</b><p>sin arranque ni volumen por mes</p></div></div>
+    </div>
+    <div class="cn-tabla-wrap cn-cer"><table class="cn-tabla"><thead><tr><th class="cn-pn">Proyecto</th><th>Etapa</th><th>Arranque</th><th>Desfase</th>${meses.map(ym => `<th class="n">${etqM(ym)}</th>`).join('')}<th class="n">12 meses</th><th class="n">Total obra</th></tr></thead>
+    <tbody>${orden.map(g => { const l = grupos.get(g).sort((a, b) => (a.arr || '9') .localeCompare(b.arr || '9') || b.todo - a.todo);
+      return `<tr class="cn-grp nohover"><td colspan="18"><i class="cn-dot" style="background:${colG(g)}"></i><b>${esc(g)}</b> <em>${l.length} proyectos · ${cnF(l.reduce((a, f) => a + f.anio, 0), met)} ${cnU(met)} en 12 meses</em></td></tr>`
+        + l.map(f => `<tr data-id="${esc(f.id)}"><td class="cn-pn"><b>${esc(f.p.proyecto)}</b><small>${esc(f.hold)}</small></td><td><span class="cn-pill" style="--c:${cnCol(f.et)};color:${f.et === 'pro' ? '#fff' : '#14173d'}">${esc(cnEtq(f.et))}</span></td>
+          <td>${f.arr ? `<span class="${f.arr < m0 ? 'cn-venc' : ''}" ${f.arr < m0 ? 'title="El arranque ya pasó y sigue sin cerrarse"' : ''}>${MES_ABR[+f.arr.slice(5, 7) - 1]} ${f.arr.slice(2, 4)}</span>` : '<span class="cn-0">sin fecha</span>'}</td><td>${pillD(f.desf)}</td>
+          ${f.m.map(v => `<td class="n cn-m" style="${tint(v)}">${fval(v)}</td>`).join('')}<td class="n"><b>${fval(f.anio)}</b></td><td class="n">${cnF(f.todo, 'vol')}k</td></tr>`).join(''); }).join('') || '<tr><td colspan="18" class="cn-nada">Sin proyectos por cerrar.</td></tr>'}</tbody></table></div>`;
+  body.querySelectorAll('.cn-cer tr[data-id]').forEach(tr => tr.ondblclick = () => openModal(tr.dataset.id));
+  body.querySelectorAll('[data-cn-arrm]').forEach(r => r.ondblclick = () => { const ym = r.dataset.cnArrm; drillMen(`Arrancan en ${MES_ABR[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`, filas.filter(f => f.arr === ym).map(f => ({ id: f.id, n: f.p.proyecto, c: f.hold, et: cnEtq(f.et), v: f.todo })), 'm³'); });
+}
+
+// ---------- Ppto mensual de Cuentas Nacionales ----------
+function cnPptoModal(y) {
+  let ov = document.getElementById('cn-ppto'); if (!ov) { ov = document.createElement('div'); ov.id = 'cn-ppto'; ov.className = 'modal-overlay'; document.body.appendChild(ov); }
+  const m = mensualizado(); m.ppto_cn = m.ppto_cn || {}; const arr = (m.ppto_cn[y] || Array(12).fill(null)).slice();
+  ov.innerHTML = `<div class="modal" style="max-width:720px"><div class="modal-header"><h2>Ppto ${y} · Cuentas Nacionales</h2><button class="modal-close" data-x>×</button></div>
+    <div class="modal-body"><p class="men-intro">Volumen presupuestado por mes en k m³ (el mismo universo del BE: CDI, Filial, Negociación y Licitación). Con esto se calculan la línea de Ppto, el % vs Ppto y la cobertura.</p>
+    <div class="cn-ppto-g">${MES_ABR.map((x, i) => `<label>${x}<input type="number" step="0.1" data-i="${i}" value="${arr[i] ?? ''}"></label>`).join('')}</div>
+    <p class="men-intro" id="cn-ppto-t"></p></div>
+    <div class="modal-footer"><span style="flex:1"></span><button class="btn btn-ghost" data-x>Cancelar</button><button class="btn btn-primary" data-ok>Guardar</button></div></div>`;
+  const tot = () => { const t = [...ov.querySelectorAll('[data-i]')].reduce((a, i) => a + (+i.value || 0), 0); ov.querySelector('#cn-ppto-t').textContent = `Total ${y}: ${t.toLocaleString('es-MX', { maximumFractionDigits: 1 })} k m³`; };
+  ov.querySelectorAll('[data-i]').forEach(i => i.oninput = tot); tot();
+  ov.querySelectorAll('[data-x]').forEach(b => b.onclick = () => ov.classList.remove('active'));
+  ov.querySelector('[data-ok]').onclick = () => { m.ppto_cn[y] = [...ov.querySelectorAll('[data-i]')].map(i => i.value === '' ? null : +i.value); saveState(`Capturó el Ppto ${y} de Cuentas Nacionales`); ov.classList.remove('active'); renderCN(); };
+  ov.classList.add('active');
+}
+
+// ---------- Excel ----------
+async function cnExcel() {
+  if (!await asegurarLibreria('excel')) return;
+  const y = CN.anio, metAnt = CN.met; CN.met = 'vol'; const R = cnCalc(y); CN.met = metAnt;
+  const wb = new ExcelJS.Workbook(); wb.creator = 'NUBE · Construcción';
+  const ws = wb.addWorksheet(`Mensualizado ${y}`, { views: [{ state: 'frozen', xSplit: 4, ySplit: 3 }] });
+  ws.getCell('A1').value = `Mensualizado ${y} · Cuentas Nacionales · m³`; ws.getCell('A1').font = { name: 'Outfit', size: 14, bold: true, color: { argb: 'FF0003AA' } };
+  ws.getCell('A2').value = `${new Date().toLocaleDateString('es-MX')} · ${CN.ger || 'Todos los gerentes'} · BE = CDI + Filial + Negociación + Licitación`; ws.getCell('A2').font = { size: 9, color: { argb: 'FF565B85' } };
+  ws.getRow(3).values = ['Gerente', 'Holding', 'Proyecto', 'Etapa', ...MES_ABR.map(m => m[0].toUpperCase() + m.slice(1)), 'Total'];
+  ws.getRow(3).eachCell(c => { c.font = { bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0003AA' } }; });
+  ws.columns = [{ width: 24 }, { width: 22 }, { width: 44 }, { width: 16 }, ...MES_ABR.map(() => ({ width: 10 })), { width: 12 }];
+  R.filas.filter(f => f.tot).sort((a, b) => a.ger.localeCompare(b.ger, 'es') || CN_ET.findIndex(e => e.k === a.et) - CN_ET.findIndex(e => e.k === b.et) || b.tot - a.tot)
+    .forEach(f => { const r = ws.addRow([f.ger, f.hold, f.n, cnEtq(f.et), ...f.m.map(v => Math.round(v) || null), Math.round(f.tot)]); for (let c = 5; c <= 17; c++) r.getCell(c).numFmt = '#,##0'; });
+  const buf = await wb.xlsx.writeBuffer();
+  download(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `Mensualizado_CN_${y}_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  toast('Mensualizado descargado');
+}
+
+// En el Pipeline de Cuentas Nacionales, el Mensualizado es este
+const renderMensualizadoGeneral = renderMensualizado;
+renderMensualizado = function () { if (typeof DIRECCION_FIJA !== 'undefined' && DIRECCION_FIJA === 'Cuentas Nacionales') return renderCN(); return renderMensualizadoGeneral(); };
+window.addEventListener('resize', () => { if (document.getElementById('cn')) { clearTimeout(window._cnRz); window._cnRz = setTimeout(() => CN.charts.forEach(c => c.resize()), 150); } });
+const switchViewGeneral = switchView;
+switchView = function (name) { if (name !== 'men') document.body.classList.remove('cn-men'); return switchViewGeneral(name); };
+
 </script>
 </body>
 </html>
